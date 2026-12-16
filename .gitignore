@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environments
+.venv/
+.env
+
+# Generated results (regenerate with the backtest / CLI)
+output/*
+!output/.gitkeep
+
+# Data caches
+*.parquet
+.cache/
+
+# R session leftovers
+.Rhistory
+.RData
+.Rproj.user/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# The exported model in models/ is intentionally committed, so the project
+# does not need R after the one-time export.
