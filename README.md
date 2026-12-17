@@ -89,5 +89,5 @@ The model leans toward calling the timeout, for two reasons:
 
 ## More detail
 
-- [docs/assumptions.md](docs/assumptions.md): how the scenario that didn't happen is built.
-- [docs/data_notes.md](docs/data_notes.md): what the play-by-play data does and doesn't show.
+- [docs/assumptions.md](docs/assumptions.md): how the scenario that didn't happen is
+  built, and quirks in the play-by-play data.

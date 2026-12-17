@@ -1,7 +1,8 @@
 # Assumptions
 
-How we build the scenario that didn't happen. The evidence is in
-[data_notes.md](data_notes.md).
+How we build the scenario that didn't happen. The numbers come from the 2024 and 2025
+seasons unless noted, and the rules from the
+[2026 NFL rulebook](https://operations.nfl.com/the-rules/nfl-rulebook/).
 
 ## Which plays we compare
 
@@ -62,7 +63,8 @@ seconds even though the clock was running. We don't compare those.
   stops it.
 - If the clock would have reached 2:00 (Q2 or Q4) or the end of the quarter before the
   flag, there would have been no penalty, so we skip the play.
-- These rules hold from 2020 on. Before that, the clock also restarted early in Q4.
+- Rule 4-3-2 covers when the clock restarts. These rules hold from 2020 on. Before that,
+  the clock also restarted early in Q4.
 
 **The 10-second runoff: the defense chooses.** We score the penalty with and without it, and
 the defense takes whichever leaves the offense with the lower win probability.
@@ -87,6 +89,14 @@ the game time of the flag.
   half the distance, rounded down: `min(5, yards to own goal // 2)`.
 - The source data shows timeouts remaining *after* a timeout, so we add one back for the
   penalty scenario.
+
+## Data quirks
+
+- `play_clock` is always `"0"`, so we estimate it from the game clock.
+- `end_clock_time` is the time of day (UTC), not the game clock.
+- Timeout rows have no `posteam`, `down` or `yardline_100`. We take them from the next snap.
+- `play_id` is not in time order around timeouts, so we keep the file order.
+- Delay-of-game rows show the down and distance before the penalty is enforced.
 
 ## What the model doesn't see
 

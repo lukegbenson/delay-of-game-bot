@@ -1,6 +1,6 @@
 """Turn nflverse play-by-play rows into the game states decide.py compares.
 
-The rules come from docs/assumptions.md, and the column behavior from docs/data_notes.md.
+The rules and the column behavior are described in docs/assumptions.md.
 """
 
 from __future__ import annotations

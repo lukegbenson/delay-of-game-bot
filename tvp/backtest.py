@@ -5,7 +5,7 @@ Dataset 2: offensive delay-of-game penalties with a timeout left. What if they h
 called it?
 
 All scoring is done by decide.compare_many(). The seasons start in 2020 because the
-4th quarter clock rule changed then (docs/data_notes.md).
+4th quarter clock rule changed then (docs/assumptions.md).
 
 Usage:
     python -m tvp.backtest
