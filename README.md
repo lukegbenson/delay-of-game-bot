@@ -4,7 +4,12 @@ The play clock is about to run out. Should the offense call a timeout, or take t
 5-yard delay-of-game penalty? This compares the two using win probability (WP) from
 nflfastR's spread model, the one behind nflverse's `vegas_wp` column.
 
-Regulation only, and offensive delay of game only.
+**The short answer:** usually call the timeout. But in a close 4th quarter, don't spend your
+*last* timeout to avoid the penalty if you are backed up near your own goal line, or need
+20+ yards on your own side of the field. [The numbers are below](#when-to-take-the-penalty).
+
+It covers offensive delay of game in regulation only. How it works is in
+[docs/assumptions.md](docs/assumptions.md).
 
 ## Setup
 
@@ -47,47 +52,54 @@ Run the backtest on 2020-2025 (a few minutes the first time; it downloads the da
 It prints a summary and the 10 worst timeouts and delays of game, and saves four CSV files
 in `output/`.
 
-## Sanity check: 3rd and 1 at midfield
+Search a grid of 1.66 million made-up situations for the ones where the penalty wins (a
+minute or two):
 
-The first command above is Brian Burke's 2014 example: 3rd quarter, up 3.
-
-```
-TIMEOUT:  snap at Q3 7:00, 3rd & 1 at the 50, 2 TO left -> WP 70.3%
-PENALTY:  snap at Q3 6:43, 3rd & 6 at own 45, 3 TO left -> WP 68.5%
-Difference: +1.9 pts -> CALL TIMEOUT
+```bash
+.venv/bin/python -m tvp.grid
 ```
 
-| WP points | Burke | This model |
-|---|---|---|
-| Cost of the penalty | about 2 | 1.9 |
-| Value of the timeout | about 3 | about 0 |
-| Better choice | Take the penalty | Call the timeout |
+It saves `grid_summary.csv` and `grid_penalty_wins.csv` in `output/`.
 
-We agree on the penalty and disagree on the timeout, and that reverses the answer.
+## When to take the penalty
 
-## How far to trust the answers
+From the grid search, which varies time, score, down, distance, field position and both
+teams' timeouts for two even teams. The timeout always comes as the play clock hits 0.
 
-The model leans toward calling the timeout, for two reasons:
+- The penalty is better by more than 0.5 WP points in only **4%** of situations.
+- **86%** of those are in the 4th quarter with **one timeout left**.
+- Its biggest edge is **3.9 points**.
 
-- **It gives timeouts little value.** In one-score games in 2024-2025, one timeout was
-  worth this much on average:
+**4th quarter, score within 4, last timeout:**
 
-  | | One timeout | 5 yards |
-  |---|---|---|
-  | Q1 | 0.02 | 1.31 |
-  | Q2 before 2:00 | 0.13 | 1.46 |
-  | Q2 last 2:00 | 0.50 | 1.47 |
-  | Q3 | 0.03 | 1.78 |
-  | Q4 before 5:00 | 0.14 | 2.04 |
-  | Q4 5:00 to 2:00 | 0.42 | 2.55 |
-  | Q4 last 2:00 | 0.94 | 3.65 |
+| Ball at | Yards to go | Average edge for the penalty (WP points) | Penalty better by 0.5+ |
+|---|---|---|---|
+| **Own 2 or 5** | 1-15 | **+1.6** | **92%** |
+| **Own 2 or 5** | 20+ | **+2.0** | **94%** |
+| **Own 10-40** | 20+ | **+1.2** | **85%** |
+| Own 10-40 | 1-15 | 0.0 | 24% |
+| Midfield to opponent's 45 | 1-15 | -1.8 | 0% |
+| Midfield to opponent's 45 | 20+ | -0.4 | 7% |
+| Opponent's 40 or closer | 1-15 | -2.0 | 1% |
+| Opponent's 40 or closer | 20+ | -1.0 | 2% |
 
-- **It treats every yard to go about the same.** In the example above, each extra yard
-  costs about 0.2 points on any down. So going from 3rd & 1 to 3rd & 6 costs the same as
-  going from 3rd & 15 to 3rd & 20, although the first hurts the chance of converting much
-  more. It probably understates the penalty in short yardage.
+**Example: 4th & 20 at your own 30, tied, 4:30 left**
 
-## More detail
+| Timeouts left | WP with timeout | WP with penalty | Better choice |
+|---|---|---|---|
+| 1 | 39.1% | 41.6% | **Penalty** by 2.5 |
+| 2 | 42.9% | 41.8% | Timeout by 1.1 |
+| 3 | 43.1% | 42.4% | Timeout by 0.8 |
 
-- [docs/assumptions.md](docs/assumptions.md): how the scenario that didn't happen is
-  built, and quirks in the play-by-play data.
+With one timeout left, the penalty still wins in 96% of 400 similar situations.
+
+**Why:** the yards are cheap there. You are probably punting anyway, and near your own goal
+line the penalty is only half the distance. The last timeout is also worth far more than the
+second or third.
+
+**Keep in mind:**
+
+- It is rare. None of the 1,772 last-second timeouts in 2020-2025 came in the three bold
+  spots.
+- These are one model's estimates. It gives timeouts little value early in games, and
+  [other limits](docs/assumptions.md#what-the-model-doesnt-see) apply.

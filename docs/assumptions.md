@@ -102,6 +102,25 @@ the game time of the flag.
 
 - Any benefit of a timeout beyond the clock, such as rest or a better play call.
 - The differences may be small enough that some are model noise.
+- **It gives timeouts little value early.** In one-score games in 2024-2025, one timeout was
+  worth this many WP points on average:
+
+  | | One timeout | 5 yards |
+  |---|---|---|
+  | Q1 | 0.02 | 1.31 |
+  | Q2 before 2:00 | 0.13 | 1.46 |
+  | Q2 last 2:00 | 0.50 | 1.47 |
+  | Q3 | 0.03 | 1.78 |
+  | Q4 before 5:00 | 0.14 | 2.04 |
+  | Q4 5:00 to 2:00 | 0.42 | 2.55 |
+  | Q4 last 2:00 | 0.94 | 3.65 |
+
+- **It treats every yard to go about the same.** Going from 3rd & 1 to 3rd & 6 costs about as
+  much as going from 3rd & 15 to 3rd & 20, so it probably understates the penalty in short
+  yardage.
+- **Outside check.** On Brian Burke's 2014 example (3rd & 1 at midfield, 3rd quarter, up 3),
+  he put the penalty at about 2 points and the timeout at about 3. This model says 1.9 and
+  about 0, so it calls the timeout where he would take the penalty.
 
 ## Backtest
 
