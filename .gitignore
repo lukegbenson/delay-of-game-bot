@@ -25,6 +25,3 @@ output/*
 .vscode/
 .idea/
 .DS_Store
-
-# The exported model in models/ is intentionally committed, so the project
-# does not need R after the one-time export.
