@@ -1,6 +1,5 @@
-# Direct dependencies only. xgboost is pinned to the version confirmed to load
-# models/wp_model_spread.json (see models/MODEL_VERSION.txt).
-xgboost==3.2.0
+# Direct dependencies only.
+# R is also needed, with nflfastR 7.0.0 or newer. In R: install.packages("nflfastR")
 nflreadpy==0.1.5
 numpy==2.5.5
 polars==2.2.0
